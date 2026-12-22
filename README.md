@@ -1,5 +1,17 @@
 # flybrain
 
+## Hackathon build — Fly Brain & Tiny Machines (Berkeley, Dec 5, 2026)
+
+Team repository cloned from [JazzJE/flybrain](https://github.com/JazzJE/flybrain) (forked from [Neuraffica/flybrain](https://github.com/Neuraffica/flybrain), PolyForm Noncommercial 1.0.0). Built in one day by Veronika Wannack (`ri-ru`), Jedrick Espiritu (`JazzJE`), and Mark Lee (`MarkymarkLee`) on a **Petoi Bittle X + Arm** robot dog with a mounted **Seeed XIAO ESP32-S3 Sense** camera.
+
+What we built on top of the starter kit:
+
+- **Aim-and-snap claw demo ([`demos/fly-snap`](demos/fly-snap/README.md)):** combines two FlyWire *Drosophila* connectome circuits — the pursuit circuit (`LC10a -> AOTU019/AOTU025 -> DNa02`, 265 neurons) to aim the head/arm and the looming-escape circuit (`LPLC2, LC4 -> giant fibre`, 351 neurons) to trigger claw closure when a centered target looms into reach — plus a simulated benchmark (`uv run python -m fly_snap.benchmark`: real wiring 95% grab rate vs. 29% rewired aim / 1% random aim / 0% random strike; proportional baseline 100%) and a live browser remote / claw test tool.
+- **Full-robot autonomous fetch ([`scripts/arm-fetch/fetch.py`](scripts/arm-fetch/fetch.py)):** closes the loop on the real Bittle X + Arm with the XIAO camera. Uses the FlyWire pursuit circuit for aiming (`--brain connectome`), looming circuit for grab triggering (`--strike connectome`), central-complex compass ring for lost-target search (`--search connectome`, `--fly` enables all three), dopamine-gated three-factor synaptic plasticity (`Plastic`), orange obstacle avoidance (`--avoid`), and real-time browser telemetry. Simulated aiming (`uv run python scripts/arm-fetch/fetch.py --sim`): real connectome wiring 95% aimed (3.3 looks, 4.3° final error) vs. 21% rewired (32.5°) and 21% random (44.4°); proportional baseline 99% (1.8 looks, 2.9°).
+- **On-camera streaming & color-guided follow:** custom XIAO ESP32-S3 Sense firmware ([`firmware/xiao-esp32s3/xiao_cam`](firmware/xiao-esp32s3/xiao_cam/xiao_cam.ino)) streaming JPEG frames over USB/Wi-Fi in Grove Vision AI V2 format, and color-target/avoidance updates in [`demos/dog-follow`](demos/dog-follow/README.md).
+
+---
+
 Starter kit for **Fly Brain & Tiny Machines**, a one-day BioCompute hackathon by [Neuraffica](https://neuraffica.com) in Berkeley, CA (Dec 5, 2026). Event page: https://luma.com/berkeley-1yw9
 
 The challenge: use the *Drosophila* (fruit fly) connectome to make a machine see, move or decide better at the edge, and measure it.
